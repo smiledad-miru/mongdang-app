@@ -7,7 +7,8 @@ self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim(
 
 self.addEventListener('push', function (e) {
   e.waitUntil(
-    fetch(EXEC, { method: 'POST', body: JSON.stringify({ fn: 'pushMsg', args: [] }), credentials: 'omit', redirect: 'follow' })
+    self.registration.pushManager.getSubscription().catch(function () { return null; })
+      .then(function (sub) { return fetch(EXEC, { method: 'POST', body: JSON.stringify({ fn: 'pushMsg', args: [sub ? sub.endpoint : ''] }), credentials: 'omit', redirect: 'follow' }); })
       .then(function (r) { return r.json(); })
       .then(function (j) { return j && j.ok ? j.ok : {}; })
       .catch(function () { return {}; })
