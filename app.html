@@ -47,7 +47,7 @@ function show(page){
     if(!/<title>/i.test(h))h=h.replace(/<\/head>/i,'<title>몽당분필</title></head>');
     document.open();document.write(h);document.close();
 }
-if(cached&&/<html/i.test(cached)){show(cached);got.catch(function(){})}
+if(cached&&/<html/i.test(cached)){setTimeout(function(){show(cached)},0);got.catch(function(){})}
 else got.then(show).catch(fail);
 </script>
 </body></html>
